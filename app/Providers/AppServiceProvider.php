@@ -16,7 +16,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Configuración del módulo ldap-auth (config('ldap.*')); sin esto el login no consulta el Directorio Activo
+        if (is_file($ldap = base_path('modules/ldap-auth/config/ldap.php'))) {
+            $this->mergeConfigFrom($ldap, 'ldap');
+        }
     }
 
     /**
@@ -33,6 +36,7 @@ class AppServiceProvider extends ServiceProvider
                 \App\Console\Commands\DepurarBitacora::class,
                 \App\Console\Commands\VerificarIntegridad::class,
                 \App\Console\Commands\BackupDatabase::class,
+                \App\Console\Commands\LdapCheckCommand::class,
             ]);
         }
         // La pantalla de integridad también ejecuta estos comandos desde la web

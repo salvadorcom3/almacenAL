@@ -73,15 +73,34 @@ class AuthController extends Controller
         // 3. Validar credenciales (local primero; si el módulo ldap-auth está instalado, Directorio Activo como respaldo)
         // Los usuarios de Directorio Activo conservan un hash de su última contraseña válida (resiliencia si el
         // servidor LDAP cae, como en ParqueoAL). Se puede desactivar con LDAP_CACHE_PASSWORD=false.
-        $localAllowed = $user && ($user->auth_source !== 'ldap' || config('ldap.cache_password', true));
-        $localOk = $localAllowed && Hash::check($password, $user->password);
+        // almacenAL: un usuario de Directorio Activo se valida SIEMPRE primero contra el AD; la copia local de su
+        // contraseña solo se usa si el AD no responde. Así, una clave cambiada o una cuenta deshabilitada en el AD
+        // deja de entrar de inmediato. Los usuarios locales se validan con su contraseña y, si no coincide, se
+        // prueba el AD (para quien escribe su usuario de red).
         $ldapError = null;
+        $localOk = false;
+        $esUsuarioAd = $user && $user->auth_source === 'ldap';
 
-        if (!$localOk && $this->ldapEnabled()) {
-            [$ldapUser, $ldapError] = $this->attemptLdap($loginInput, $password);
+        if ($esUsuarioAd && $this->ldapEnabled()) {
+            [$ldapUser, $ldapError, $alcanzable] = $this->attemptLdap($loginInput, $password);
             if ($ldapUser) {
                 $user = $ldapUser;
                 $localOk = true;
+            } elseif (!$alcanzable && config('ldap.cache_password', true) && Hash::check($password, $user->password)) {
+                $localOk = true; // AD caído: se acepta la última contraseña validada por el directorio
+                $ldapError = null;
+                if (class_exists(ActivityLog::class)) {
+                    ActivityLog::record('seguridad', 'login', "Ingreso de {$user->name} con la copia local de su contraseña: el Directorio Activo no respondió.", ['user_id' => $user->id]);
+                }
+            }
+        } else {
+            $localOk = $user && (!$esUsuarioAd || config('ldap.cache_password', true)) && Hash::check($password, $user->password);
+            if (!$localOk && $this->ldapEnabled()) {
+                [$ldapUser, $ldapError] = $this->attemptLdap($loginInput, $password);
+                if ($ldapUser) {
+                    $user = $ldapUser;
+                    $localOk = true;
+                }
             }
         }
 
@@ -270,7 +289,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Valida contra el Directorio Activo (flujo ParqueoAL). Devuelve [User|null, mensaje de error|null].
+     * Valida contra el Directorio Activo (flujo ParqueoAL). Devuelve [User|null, mensaje de error|null, ¿AD alcanzable?].
      *  1. Autentica en LDAP.  2. El usuario debe existir en la BD local (autorización explícita; o ldap.auto_provision).
      *  3. Sincroniza nombre/correo/departamento y guarda el hash de la contraseña (caché resiliente).
      */
@@ -286,9 +305,11 @@ class AuthController extends Controller
         }
 
         if (!$data) {
-            return [null, $ldap->reachable()
+            $alcanzable = $ldap->reachable();
+
+            return [null, $alcanzable
                 ? 'Las credenciales no coinciden con el Directorio Activo ni con una cuenta autorizada.'
-                : 'No se pudo contactar al servidor de Directorio Activo (LDAP). Asegúrese de estar conectado a la red institucional.'];
+                : 'No se pudo contactar al servidor de Directorio Activo (LDAP). Asegúrese de estar conectado a la red institucional.', $alcanzable];
         }
 
         $username = strtolower(trim($data['username']));
@@ -298,16 +319,27 @@ class AuthController extends Controller
 
         if (!$user) {
             if (!config('ldap.auto_provision', false)) {
-                return [null, "Usuario institucional '{$username}' validado en el Directorio Activo, pero no está registrado ni autorizado en este sistema. Contacte al Administrador."];
+                return [null, "Usuario institucional '{$username}' validado en el Directorio Activo, pero no está registrado ni autorizado en este sistema. Contacte al Administrador.", true];
             }
             $user = new User([
                 'name' => $data['name'], 'email' => $data['email'], 'username' => $username,
-                'role' => config('ldap.default_role', 'staff'), 'is_active' => true,
+                'role' => config('ldap.default_role', 'user'), 'is_active' => true,
             ]);
         }
 
         if (isset($user->is_active) && !$user->is_active) {
-            return [null, 'Su cuenta se encuentra inactiva. Contacte al Administrador para solicitar acceso.'];
+            return [null, 'Su cuenta se encuentra inactiva. Contacte al Administrador para solicitar acceso.', true];
+        }
+
+        // almacenAL: si no tiene unidad, se asigna la que coincide con su departamento del Directorio Activo
+        if (empty($user->unidad_id) && !empty($data['department']) && class_exists(\App\Models\Unidad::class)) {
+            // Se compara sin tildes ni mayúsculas: el AD suele traer «GERENCIA DE ADMINISTRACION Y FINANZAS»
+            $clave = fn ($t) => \Illuminate\Support\Str::lower(\Illuminate\Support\Str::ascii(trim((string) $t)));
+            $unidad = \App\Models\Unidad::where('activo', true)->get()->first(fn ($u) => $clave($u->nombre) === $clave($data['department']));
+            if ($unidad) {
+                $user->unidad_id = $unidad->id;
+                $user->department = $unidad->nombre;
+            }
         }
 
         try {
@@ -323,6 +355,10 @@ class AuthController extends Controller
             \Log::warning('[LDAP] No se pudo sincronizar el usuario: ' . $e->getMessage());
         }
 
-        return [$user, null];
+        if (class_exists(ActivityLog::class)) {
+            ActivityLog::record('seguridad', 'login', "Autenticación de {$user->name} validada por el Directorio Activo.", ['user_id' => $user->id]);
+        }
+
+        return [$user, null, true];
     }
 }

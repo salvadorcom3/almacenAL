@@ -37,11 +37,21 @@ Cada usuario necesita `unidad_id` para pedir materiales. La visibilidad está en
 - Esquema: `database/migrations/2026_12_21_100000_create_almacen_tables.php`. Demo: `database/seeders/AlmacenSeeder.php`.
 - Menú, roles, eventos de aviso y accesos rápidos: `config/institutional.php`.
 
-## 4. Micro-sistemas del kit que se conservan (`modules/`)
+## 4. Login con Directorio Activo (LDAP)
+- Configuración en `.env` (`LDAP_*`, valores de la Asamblea: `asamblea.gob.sv:389`, dominio `ASAMBLEA`); el
+  módulo se carga con `mergeConfigFrom` en `AppServiceProvider::register()`. Diagnóstico: `php artisan ldap:check [usuario]`
+  o Panel de control → «Directorio Activo».
+- Usuarios con `auth_source = ldap` se validan **siempre primero contra el AD**; la copia local de su contraseña
+  solo se acepta si el AD no responde (queda en la bitácora). Usuarios locales: contraseña propia y, si falla, AD.
+- Sin `LDAP_AUTO_PROVISION`, la administración registra a cada usuario (origen «Directorio Activo», usuario = cuenta de red).
+  Con alta automática, el rol es `LDAP_DEFAULT_ROLE` (solicitante) y la unidad se asigna si el departamento del AD
+  coincide con el nombre de una unidad organizativa.
+
+## 5. Micro-sistemas del kit que se conservan (`modules/`)
 `notifications` (rutas cerradas con sesión y CSRF, a diferencia del kit), `mail-settings`, `mail-queue`,
 `ldap-auth`, `integrity`, `auto-migrate`, `db-backup`. Se quitaron los demás y las páginas de muestra del kit.
 
-## 5. Arranque local
+## 6. Arranque local
 ```
 php artisan serve --host=127.0.0.1 --port=8001      # http://127.0.0.1:8001
 php artisan migrate:fresh --seed                      # reinicia con datos de demostración
@@ -51,7 +61,7 @@ php bin/integridad-manifiesto.php                     # antes de cada commit que
 Usuarios de demostración: `admin@gob.sv / Admin1234!` (admin), `guardalmacen@gob.sv / Almacen2026!`,
 `jefe.dti@gob.sv / Jefe2026!`, `jefe.com@gob.sv / Jefe2026!`, `solicitante.dti@gob.sv / Solicita2026!`.
 
-## 6. Convenciones
+## 7. Convenciones
 - Commits en español, formato convencional: `feat(scope):`, `fix(scope):`, etc.
 - No crear más `.md`: contexto aquí, avance en `ESTADO.md`.
 - Diseño: solo componentes y paleta del kit (`<x-ribbon-panel>`, `<x-ui.*>`, Deep Slate `#0F172A`, botón `#0F2744`).

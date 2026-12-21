@@ -5,18 +5,20 @@
 
 @section('content')
 <div class="space-y-6">
-    <x-ribbon-panel title="Panel de Control" subtitle="Imagen institucional, correo saliente, diagnóstico y mantenimiento del sistema.">
+    <x-ribbon-panel title="Panel de Control" subtitle="Imagen institucional, Directorio Activo, correo saliente, diagnóstico y mantenimiento del sistema.">
         <x-slot name="icon"><x-ui.icon name="cog" class="w-6 h-6 text-slate-200" /></x-slot>
     </x-ribbon-panel>
 
     <div class="flex gap-2 border-b border-slate-200">
-        @foreach(['diagnostics' => 'Diagnóstico', 'mail' => 'Servidor de correo', 'imagenes' => 'Imagen institucional'] as $key => $label)
+        @foreach(['diagnostics' => 'Diagnóstico', 'mail' => 'Servidor de correo', 'imagenes' => 'Imagen institucional'] + (class_exists(\App\Services\LdapAuthService::class) ? ['ldap' => 'Directorio Activo'] : []) as $key => $label)
             <a href="{{ route('settings.index', ['tab' => $key]) }}" class="px-4 py-2.5 text-sm font-semibold -mb-px border-b-2 transition {{ $tab === $key ? 'border-[#0F2744] text-[#0F2744]' : 'border-transparent text-slate-500 hover:text-slate-800' }}">{{ $label }}</a>
         @endforeach
     </div>
 
     @if($tab === 'imagenes')
         @include('settings._imagenes')
+    @elseif($tab === 'ldap')
+        @include('settings._ldap')
     @elseif($tab === 'mail')
         <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
             <x-ui.card class="xl:col-span-2">

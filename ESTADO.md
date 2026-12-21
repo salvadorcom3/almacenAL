@@ -15,9 +15,12 @@
 
 - Pie de página, login y correos: «Desarrollado por salvadorcom3» (`DEVELOPER_NAME`).
 - Panel de control → «Imagen institucional»: cambiar el ícono de la sidebar (600×200, PNG/WebP) y el hero del login (1600×1600, JPG/WebP/PNG) con vista previa y validación de medidas. SVG admitido: se limpia al subirlo (sin scripts, eventos, enlaces externos ni entidades XML) y se valida su proporción; en Apache se sirve además con CSP.
+- Login con Directorio Activo de la Asamblea (`asamblea.gob.sv`): configuración del módulo cargada, usuarios AD validados primero contra el AD (copia local solo si el AD cae), aviso en el login, origen Local/AD al editar usuarios y pestaña «Directorio Activo» en el Panel de control para probar conexión y cuentas. Probado contra el AD real con una cuenta válida (ingreso correcto y unidad asignada por departamento, comparación sin tildes), una inexistente (rechazada) y con el AD simulado caído.
 - Repositorio público en GitHub; se quitaron del código los comentarios de autor del kit (el crédito al kit, licencia MIT, queda en AGENTS.md).
 
 ### Pendiente
+- Registrar al resto de usuarios con origen «Directorio Activo».
+- Pedir a TI una cuenta de servicio de solo lectura (`LDAP_SERVICE_USER`) para el buscador del alta de usuarios.
 - Verificar los códigos y nombres de los específicos del rubro 541 con la Unidad Financiera Institucional (están como referencia).
 - Anulación de ingresos y de despachos con reverso en kardex (hoy solo se anulan requisiciones no despachadas).
 - Importar el catálogo e inventario inicial real desde Excel (se puede reusar `excel-import` del kit).

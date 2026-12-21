@@ -22,5 +22,5 @@ return [
 
     // ¿Crear automáticamente el usuario local si valida en LDAP pero no existe? (por defecto no: autorización explícita)
     'auto_provision' => env('LDAP_AUTO_PROVISION', false),
-    'default_role' => env('LDAP_DEFAULT_ROLE', 'staff'),
+    'default_role' => env('LDAP_DEFAULT_ROLE', 'user'),
 ];

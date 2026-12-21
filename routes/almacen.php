@@ -4,6 +4,7 @@ use App\Http\Controllers\Almacen\AjusteController;
 use App\Http\Controllers\Almacen\ArticuloController;
 use App\Http\Controllers\Almacen\BuscadorController;
 use App\Http\Controllers\Almacen\CatalogoController;
+use App\Http\Controllers\Almacen\DirectorioActivoController;
 use App\Http\Controllers\Almacen\ImagenInstitucionalController;
 use App\Http\Controllers\Almacen\IngresoController;
 use App\Http\Controllers\Almacen\PanelController;
@@ -21,6 +22,8 @@ Route::middleware('auth')->group(function () {
     // Panel de control: imágenes institucionales (solo administración)
     Route::middleware('role:admin')->group(function () {
         Route::post('/settings/imagenes/{slot}', [ImagenInstitucionalController::class, 'update'])->whereIn('slot', ['logo', 'hero'])->middleware('throttle:20,1')->name('settings.imagenes.update');
+        Route::post('/settings/ldap/conexion', [DirectorioActivoController::class, 'probarConexion'])->middleware('throttle:10,1')->name('settings.ldap.conexion');
+        Route::post('/settings/ldap/usuario', [DirectorioActivoController::class, 'probarUsuario'])->middleware('throttle:5,1')->name('settings.ldap.usuario');
         Route::delete('/settings/imagenes/{slot}', [ImagenInstitucionalController::class, 'destroy'])->whereIn('slot', ['logo', 'hero'])->name('settings.imagenes.destroy');
     });
 

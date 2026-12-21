@@ -58,10 +58,10 @@
                     <label for="role" class="block text-xs font-semibold text-slate-600 mb-1">Rol de Acceso</label>
                     <select id="role" name="role" onchange="this.form.submit()" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition h-[38px]">
                         <option value="">Todos los roles</option>
-                        <option value="admin" {{ ($selectedRole ?? '') === 'admin' ? 'selected' : '' }}>Administrador</option>
-                        <option value="staff" {{ ($selectedRole ?? '') === 'staff' ? 'selected' : '' }}>Personal / Staff</option>
-                        <option value="operator" {{ ($selectedRole ?? '') === 'operator' ? 'selected' : '' }}>Operador</option>
-                        <option value="user" {{ ($selectedRole ?? '') === 'user' ? 'selected' : '' }}>Usuario General</option>
+                        <option value="admin" {{ ($selectedRole ?? '') === 'admin' ? 'selected' : '' }}>Administración</option>
+                        <option value="staff" {{ ($selectedRole ?? '') === 'staff' ? 'selected' : '' }}>Guardalmacén</option>
+                        <option value="operator" {{ ($selectedRole ?? '') === 'operator' ? 'selected' : '' }}>Jefe de unidad</option>
+                        <option value="user" {{ ($selectedRole ?? '') === 'user' ? 'selected' : '' }}>Solicitante</option>
                     </select>
                 </div>
 
@@ -115,8 +115,9 @@
                             </td>
                             <td class="py-3.5 px-4">
                                 <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border {{ $user->role === 'admin' ? 'bg-purple-100 text-purple-800 border-purple-200' : ($user->role === 'staff' ? 'bg-blue-100 text-blue-800 border-blue-200' : 'bg-slate-100 text-slate-700 border-slate-200') }}">
-                                    {{ ucfirst($user->role) }}
+                                    {{ config('institutional.roles.' . $user->role, ucfirst($user->role)) }}
                                 </span>
+                                @if($user->auth_source === 'ldap')<span class="ml-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold border bg-blue-50 text-blue-800 border-blue-200" title="Entra con su usuario de red">AD</span>@endif
                             </td>
                             <td class="py-3.5 px-4 text-center">
                                 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold {{ $user->is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' }}">

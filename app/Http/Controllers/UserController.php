@@ -121,7 +121,11 @@ class UserController extends Controller
             'role' => ['required', 'string', Rule::in(['admin', 'staff', 'operator', 'user'])],
             'password' => ['nullable', 'string', 'min:8'],
             'is_active' => ['nullable', 'boolean'],
+            'auth_source' => ['nullable', Rule::in(['local', 'ldap'])],
         ]);
+        if ($request->input('auth_source') === 'ldap' && empty($validated['username']) && empty($user->username)) {
+            return back()->withInput()->withErrors(['username' => 'Un usuario de Directorio Activo necesita su cuenta de red en el campo «usuario».']);
+        }
 
         if (!empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);

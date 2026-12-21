@@ -50,6 +50,15 @@
                 </div>
             </div>
 
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="text-xs font-bold text-slate-700 mb-2">Origen de autenticación</p>
+                <div class="flex flex-wrap gap-4 text-xs text-slate-700">
+                    <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="auth_source" value="local" @checked(old('auth_source', $user->auth_source ?? 'local') !== 'ldap')> Local (contraseña propia del sistema)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="auth_source" value="ldap" @checked(old('auth_source', $user->auth_source) === 'ldap')> Directorio Activo (usuario de red)</label>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-2">Con Directorio Activo, el usuario entra con su clave de red; el campo «usuario» debe ser su cuenta de red (sin el dominio).</p>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Unidad organizativa</label>

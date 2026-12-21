@@ -25,7 +25,7 @@ class SettingController extends Controller
     {
         $this->ensureAdmin();
 
-        $tab = in_array($request->query('tab'), ['mail', 'diagnostics', 'imagenes']) ? $request->query('tab') : 'diagnostics';
+        $tab = in_array($request->query('tab'), ['mail', 'diagnostics', 'imagenes', 'ldap']) ? $request->query('tab') : 'diagnostics';
         $setting = SystemSetting::current();
         $stats = [
             'users' => User::count(),
