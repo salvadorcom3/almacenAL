@@ -43,6 +43,9 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:admin,staff')->group(function () {
         Route::post('/articulos', [ArticuloController::class, 'store'])->name('articulos.store');
+        Route::get('/articulos/captura', [ArticuloController::class, 'captura'])->name('articulos.captura');
+        Route::get('/articulos/captura/buscar', [ArticuloController::class, 'buscarCodigo'])->middleware('throttle:120,1')->name('articulos.captura.buscar');
+        Route::post('/articulos/{articulo}/codigo-barras', [ArticuloController::class, 'asignarCodigo'])->name('articulos.codigo-barras');
         Route::get('/articulos/{articulo}', [ArticuloController::class, 'show'])->name('articulos.show');
         Route::put('/articulos/{articulo}', [ArticuloController::class, 'update'])->name('articulos.update');
         Route::get('/articulos/{articulo}/kardex.xlsx', [ArticuloController::class, 'kardexExcel'])->name('articulos.kardex.excel');

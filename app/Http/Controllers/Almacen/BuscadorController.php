@@ -21,7 +21,7 @@ class BuscadorController extends Controller
         if (mb_strlen($q) >= 2) {
             $like = '%' . addcslashes($q, '%_\\') . '%';
 
-            $articulos = Articulo::where('activo', true)->where(fn ($w) => $w->where('nombre', 'like', $like)->orWhere('codigo', 'like', $like))->limit(6)->get()
+            $articulos = Articulo::where('activo', true)->where(fn ($w) => $w->where('nombre', 'like', $like)->orWhere('codigo', 'like', $like)->orWhere('codigo_barras', $q))->limit(6)->get()
                 ->map(fn ($a) => ['title' => $a->nombre, 'subtitle' => $a->codigo . ' · ' . number_format((float) $a->existencia, 2) . ' ' . $a->unidad_medida, 'badge' => $a->nivel[1],
                     'url' => $almacen ? route('articulos.show', $a) : route('articulos.index', ['q' => $a->codigo])])->all();
             if ($articulos) {

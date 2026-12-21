@@ -17,8 +17,10 @@
 - Panel de control → «Imagen institucional»: cambiar el ícono de la sidebar (600×200, PNG/WebP) y el hero del login (1600×1600, JPG/WebP/PNG) con vista previa y validación de medidas. SVG admitido: se limpia al subirlo (sin scripts, eventos, enlaces externos ni entidades XML) y se valida su proporción; en Apache se sirve además con CSP.
 - Login con Directorio Activo de la Asamblea (`asamblea.gob.sv`): configuración del módulo cargada, usuarios AD validados primero contra el AD (copia local solo si el AD cae), aviso en el login, origen Local/AD al editar usuarios y pestaña «Directorio Activo» en el Panel de control para probar conexión y cuentas. Probado contra el AD real con una cuenta válida (ingreso correcto y unidad asignada por departamento, comparación sin tildes), una inexistente (rechazada) y con el AD simulado caído.
 - Repositorio público en GitHub; se quitaron del código los comentarios de autor del kit (el crédito al kit, licencia MIT, queda en AGENTS.md).
+- Código de barras del fabricante (segundo código de cada artículo, `articulos.codigo_barras`, único): pantalla «Captura con lector» (`/articulos/captura`, admin y guardalmacén) que busca lo escaneado por cualquiera de los dos códigos y, si no existe, permite asignarlo a un artículo sin código o crear el artículo con él; campo en el formulario del artículo (Enter del lector no envía), búsqueda por código de barras en catálogo y topbar, y ambos códigos en el kardex. Probado por HTTP (asignar, duplicado, choque con código del sistema, crear, permisos).
 
 ### Pendiente
+- Probar la captura con la pistola física. Siguiente paso posible: escanear en las líneas de ingresos, despachos y toma física.
 - Registrar al resto de usuarios con origen «Directorio Activo».
 - Pedir a TI una cuenta de servicio de solo lectura (`LDAP_SERVICE_USER`) para el buscador del alta de usuarios.
 - Verificar los códigos y nombres de los específicos del rubro 541 con la Unidad Financiera Institucional (están como referencia).

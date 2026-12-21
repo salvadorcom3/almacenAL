@@ -16,6 +16,8 @@
         @endforeach
         <div class="p-4 flex flex-col items-center justify-center gap-1">
             <div class="[&_svg]:max-w-full">{!! $barcode !!}</div>
+            <p class="text-[10px] text-slate-500 font-mono">Sistema {{ $articulo->codigo }}</p>
+            <p class="text-[10px] text-slate-500 font-mono flex items-center gap-1"><x-ui.icon name="barcode" class="w-3 h-3" />{{ $articulo->codigo_barras ? 'Barras ' . $articulo->codigo_barras : 'Sin código de barras' }}</p>
             <x-ui.status :color="$articulo->nivel[0]">{{ $articulo->nivel[1] }}</x-ui.status>
         </div>
     </div>

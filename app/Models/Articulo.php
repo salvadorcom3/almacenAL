@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Articulo extends Model
 {
-    protected $fillable = ['codigo', 'nombre', 'descripcion', 'especifico_id', 'unidad_medida', 'ubicacion', 'stock_minimo', 'stock_maximo', 'activo'];
+    protected $fillable = ['codigo', 'codigo_barras', 'nombre', 'descripcion', 'especifico_id', 'unidad_medida', 'ubicacion', 'stock_minimo', 'stock_maximo', 'activo'];
     protected $casts = [
         'activo' => 'boolean',
         'stock_minimo' => 'decimal:2',
@@ -18,6 +18,18 @@ class Articulo extends Model
 
     public function especifico() { return $this->belongsTo(Especifico::class); }
     public function movimientos() { return $this->hasMany(Movimiento::class); }
+
+    /** Busca por cualquiera de los dos códigos: el del sistema o el de barras capturado con el lector. */
+    public function scopePorCodigo(Builder $q, string $codigo): Builder
+    {
+        return $q->where(fn ($w) => $w->where('codigo_barras', $codigo)->orWhere('codigo', mb_strtoupper($codigo)));
+    }
+
+    /** Limpia lo que envía el lector: espacios, saltos y caracteres de control (prefijos/sufijos). */
+    public static function normalizarCodigo(?string $codigo): string
+    {
+        return trim(preg_replace('/[\x00-\x1F\x7F]/u', '', (string) $codigo));
+    }
 
     public function scopeBajoMinimo(Builder $q): Builder
     {
