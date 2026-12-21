@@ -33,7 +33,7 @@ return [
     ],
 
     // Autor y desarrollador (no eliminar de las vistas)
-    'developer' => env('DEVELOPER_NAME', 'Mauricio Cardoza'),
+    'developer' => env('DEVELOPER_NAME', 'salvadorcom3'),
 
     /*
     |--------------------------------------------------------------------------

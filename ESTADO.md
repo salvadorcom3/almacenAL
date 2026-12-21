@@ -13,11 +13,13 @@
 - Seguridad respecto del kit: `/notifications/*` exige sesión y CSRF; usuarios y bitácora solo para admin; login sin credenciales precargadas ni enlace al showcase; `APP_KEY` propia.
 - Probado por HTTP con los cuatro roles (todas las páginas y permisos), validación de existencia insuficiente, costo promedio y exportaciones; revisión visual con Chrome headless.
 
+- Pie de página, login y correos: «Desarrollado por salvadorcom3» (`DEVELOPER_NAME`).
+- Repositorio público en GitHub.
+
 ### Pendiente
 - Verificar los códigos y nombres de los específicos del rubro 541 con la Unidad Financiera Institucional (están como referencia).
 - Anulación de ingresos y de despachos con reverso en kardex (hoy solo se anulan requisiciones no despachadas).
 - Importar el catálogo e inventario inicial real desde Excel (se puede reusar `excel-import` del kit).
 - Cierre mensual (bloquear movimientos de meses cerrados) y firma electrónica del comprobante.
 - Revisar en tablet/celular; foto del edificio para el login (`public/images/login-hero.jpg`).
-- Definir `DEVELOPER_NAME` en `.env` si la firma del pie debe ser otra.
-- Repositorio privado: github.com/salvadorcom3/almacenAL (rama main). Se sube cuando el usuario pide «actualiza el repo».
+- Repositorio público (desde 2026-12-21): github.com/salvadorcom3/almacenAL (rama main). Se sube cuando el usuario pide «actualiza el repo».

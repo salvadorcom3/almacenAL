@@ -44,7 +44,7 @@
 
         <div class="footer">
             <p>&copy; {{ date('Y') }} {{ config('institutional.name', config('app.name')) }}. Todos los derechos reservados.</p>
-            <p>Desarrollado por: <strong>{{ config('institutional.developer', 'Mauricio Cardoza') }}</strong></p>
+            <p>Desarrollado por: <strong>{{ config('institutional.developer', 'salvadorcom3') }}</strong></p>
         </div>
     </div>
 </body>

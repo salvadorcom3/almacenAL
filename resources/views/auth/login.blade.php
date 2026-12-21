@@ -255,7 +255,7 @@
     <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <span>&copy; {{ date('Y') }} {{ $instName }} &bull; Todos los derechos reservados.</span>
-            <span>Desarrollado por <strong class="text-slate-700">{{ config('institutional.developer', 'Mauricio Cardoza') }}</strong></span>
+            <span>Desarrollado por <strong class="text-slate-700">{{ config('institutional.developer', 'salvadorcom3') }}</strong></span>
         </div>
     </footer>
 

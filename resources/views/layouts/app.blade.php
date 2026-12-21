@@ -13,7 +13,7 @@
     $instSub = config('institutional.subtitle');
     $instOrg = config('institutional.organization');
     $instEmoji = config('institutional.logo_emoji', '🏛️');
-    $developer = config('institutional.developer', 'Mauricio Cardoza');
+    $developer = config('institutional.developer', 'salvadorcom3');
     $logo = config('institutional.assets.logo');
     $hasLogo = $logo && file_exists(public_path($logo));
     $searchRoute = config('institutional.search.route');
