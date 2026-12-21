@@ -1,0 +1,6 @@
+# Añadir a tu Dockerfile (imagen php:*-apache / php:*-fpm, Debian) ANTES de copiar el código:
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libldap2-dev \
+ && docker-php-ext-configure ldap --with-libdir=lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH) \
+ && docker-php-ext-install ldap \
+ && rm -rf /var/lib/apt/lists/*

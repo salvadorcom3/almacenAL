@@ -1,0 +1,41 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "asamblea/almacen-al",
+    "type": "project",
+    "description": "almacenAL: Sistema de Almacén Institucional (bienes de uso y consumo), construido sobre web-institucional-UI-KIT",
+    "keywords": [
+        "laravel",
+        "framework",
+        "ui-kit",
+        "design-system",
+        "tailwind"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2|^8.3|^8.4|^8.5",
+        "barryvdh/laravel-dompdf": "^3.1",
+        "laravel/framework": "^13.17",
+        "laravel/tinker": "^3.0",
+        "openspout/openspout": "^4.32",
+        "phpoffice/phpspreadsheet": "^5.9",
+        "picqer/php-barcode-generator": "^3.3",
+        "simplesoftwareio/simple-qrcode": "^4.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": [
+                "app/",
+                "modules/notifications/app/",
+                "modules/mail-settings/app/",
+                "modules/mail-queue/app/",
+                "modules/ldap-auth/app/",
+                "modules/integrity/app/",
+                "modules/auto-migrate/app/",
+                "modules/db-backup/app/"
+            ],
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "version": "1.0.0"
+}

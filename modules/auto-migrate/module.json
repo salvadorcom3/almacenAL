@@ -1,0 +1,10 @@
+{
+  "name": "auto-migrate",
+  "title": "Migración automática",
+  "description": "Corre migraciones al cambiar la versión.",
+  "origin": "VisitasAL",
+  "route": null,
+  "requires": [],
+  "core": [],
+  "version": "1.0.0"
+}

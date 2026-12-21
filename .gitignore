@@ -1,0 +1,28 @@
+*.log
+.DS_Store
+Thumbs.db
+~$*
+.env
+.env.backup
+.env.production
+/.idea
+/.vscode
+/auth.json
+/node_modules
+# /public/build incluido para distribución portable 100% sin Node.js
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+# /vendor incluido para distribución portable 100% plug & play
+
+# almacenAL: la base local no se versiona (se recrea con php artisan migrate:fresh --seed)
+/database/*.sqlite
+/database/*.sqlite-*
+/public/build/hot

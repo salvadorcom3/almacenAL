@@ -1,0 +1,12 @@
+{
+  "name": "mail-queue",
+  "title": "Correo en cola",
+  "description": "Envío en segundo plano con reintentos.",
+  "origin": "VisitasAL",
+  "route": null,
+  "requires": [],
+  "core": [
+    "app/Services/SafeMailService.php"
+  ],
+  "version": "1.0.0"
+}

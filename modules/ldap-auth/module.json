@@ -1,0 +1,10 @@
+{
+  "name": "ldap-auth",
+  "title": "Autenticación LDAP",
+  "description": "Directorio Activo institucional.",
+  "origin": "Los tres sistemas",
+  "route": null,
+  "requires": [],
+  "core": [],
+  "version": "1.0.0"
+}

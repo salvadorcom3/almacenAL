@@ -1,0 +1,23 @@
+# ESTADO — almacenAL
+
+> **Regla:** antes de cerrar la sesión del día, el agente actualiza este archivo con lo terminado y lo pendiente. Contexto del sistema: `AGENTS.md`.
+
+## Sesión 2026-12-21 (versión 1.0.0, primera entrega local)
+### Terminado
+- Proyecto creado en `/home/jose/proyectos/almacenAL` desde `web-institucional-UI-KIT` 2.2.0, sin los micro-sistemas que no aplican ni las páginas de muestra.
+- Esquema del almacén: unidades, específicos (rubro 541), proveedores, artículos, ingresos, requisiciones, ajustes y kardex (`movimientos`) con costo promedio ponderado.
+- Flujo completo requisición → aprobación por jefatura de la unidad → despacho contra existencia, con avisos en campana y comprobante PDF con firmas.
+- Ingresos con acta de recepción PDF (compra exige proveedor y orden de compra), ajustes por toma física, kardex por artículo en pantalla, Excel y PDF, código de barras Code 128 del artículo.
+- Reportes: existencias valoradas (Excel/PDF), consumo por unidad y movimientos del período (Excel).
+- Buscador del topbar sobre artículos, requisiciones e ingresos; padrón de usuarios con unidad organizativa; roles renombrados.
+- Seguridad respecto del kit: `/notifications/*` exige sesión y CSRF; usuarios y bitácora solo para admin; login sin credenciales precargadas ni enlace al showcase; `APP_KEY` propia.
+- Probado por HTTP con los cuatro roles (todas las páginas y permisos), validación de existencia insuficiente, costo promedio y exportaciones; revisión visual con Chrome headless.
+
+### Pendiente
+- Verificar los códigos y nombres de los específicos del rubro 541 con la Unidad Financiera Institucional (están como referencia).
+- Anulación de ingresos y de despachos con reverso en kardex (hoy solo se anulan requisiciones no despachadas).
+- Importar el catálogo e inventario inicial real desde Excel (se puede reusar `excel-import` del kit).
+- Cierre mensual (bloquear movimientos de meses cerrados) y firma electrónica del comprobante.
+- Revisar en tablet/celular; foto del edificio para el login (`public/images/login-hero.jpg`).
+- Definir `DEVELOPER_NAME` en `.env` si la firma del pie debe ser otra.
+- Repositorio privado: github.com/salvadorcom3/almacenAL (rama main). Se sube cuando el usuario pide «actualiza el repo».

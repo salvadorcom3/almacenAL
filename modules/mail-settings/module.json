@@ -1,0 +1,12 @@
+{
+  "name": "mail-settings",
+  "title": "Configuración de correo",
+  "description": "SMTP y prueba de envío.",
+  "origin": "Los tres sistemas",
+  "route": "settings.index",
+  "requires": [],
+  "core": [
+    "app/Services/SafeMailService.php"
+  ],
+  "version": "1.0.0"
+}

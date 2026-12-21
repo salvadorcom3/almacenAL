@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80">
+    <rect x="4" y="12" width="56" height="56" rx="14" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+    <path d="M32 24 14 34v4h36v-4L32 24Zm-12 18v16h6V42h-6Zm10 0v16h6V42h-6Zm10 0v16h6V42h-6Zm-30 18v4h42v-4H14Z" transform="translate(4 -2) scale(.92)" fill="#fff"/>
+    <text x="74" y="38" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">almacenAL</text>
+    <text x="74" y="58" font-family="Inter,Arial,sans-serif" font-size="11" fill="#CBD5E1">Asamblea Legislativa</text>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "name": "db-backup",
+  "title": "Respaldo de base de datos",
+  "description": "bd:respaldar genera un .sql.gz y rota los anteriores.",
+  "origin": "Los tres sistemas",
+  "route": null,
+  "requires": [],
+  "core": [],
+  "version": "1.0.0"
+}

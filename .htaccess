@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Bloquear acceso directo a extensiones ejecutables o sensibles
+    RewriteRule \.(sh|bat|cmd|command|sql|md|log|env|json|lock|yml|yaml|sqlite|bak|backup)$ - [F,L,NC]
+
+    # 2. Bloquear acceso directo a directorios internos del framework
+    RewriteRule ^(\.env|\.git|\.github|app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/.*)?$ - [F,L,NC]
+
+    # 3. Redirigir todo el tráfico legítimo a la subcarpeta public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Deshabilitar listado de directorios
+Options -Indexes

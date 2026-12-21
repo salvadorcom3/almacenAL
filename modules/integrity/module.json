@@ -1,0 +1,15 @@
+{
+  "name": "integrity",
+  "title": "Integridad",
+  "description": "Huella del código y bitácora sellada en cadena.",
+  "origin": "VisitasAL",
+  "route": "integrity.index",
+  "requires": [],
+  "core": [
+    "app/Models/ActivityLog.php",
+    "bin/integridad-manifiesto.php",
+    "resources/views/components/ui",
+    "resources/views/components/ribbon-panel.blade.php"
+  ],
+  "version": "1.0.0"
+}
