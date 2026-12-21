@@ -3,7 +3,6 @@
     Deep Slate #0F172A · Acento #1E3A5F · Botón #0F2744 · Inter
     Todo se parametriza desde config/institutional.php (nombre, logo, navegación, buscador).
     Secciones: title, header_title, content · Stacks: head, scripts · Slot extra: sidebar_navigation
-    Desarrollado por: Mauricio Cardoza
 --}}
 @php
     $currentUser = auth()->user();

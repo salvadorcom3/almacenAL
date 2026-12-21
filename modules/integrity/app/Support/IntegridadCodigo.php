@@ -4,7 +4,6 @@ namespace App\Support;
 
 /**
  * Manifiesto de integridad del código: huella SHA-256 de cada archivo del sistema (sin depender de Laravel, para poder generarlo sin arrancar la aplicación).
- * Desarrollado por: Mauricio Cardoza
  */
 class IntegridadCodigo
 {

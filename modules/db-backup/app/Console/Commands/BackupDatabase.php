@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Respaldo de la BD a storage/app/backups (.sql.gz con INSERT). Conserva los últimos N.
- * Desarrollado por: Mauricio Cardoza
  */
 class BackupDatabase extends Command
 {

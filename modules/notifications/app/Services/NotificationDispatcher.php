@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Schema;
  * Despacho de avisos (patrón BibliotecaAL): campana + correo opcional según las preferencias por tipo de evento.
  * El correo nunca detiene la operación (SafeMailService).
  *   NotificationDispatcher::send($user, 'registro_creado', 'Título', 'Mensaje', url: route('...'));
- * Desarrollado por: Mauricio Cardoza
  */
 class NotificationDispatcher
 {

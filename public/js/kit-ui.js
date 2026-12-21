@@ -1,6 +1,6 @@
 /*
  * Comportamientos institucionales (portados de VisitasAL): efectos de modales, cierre con Esc
- * y calendario dd/mm/aaaa en español. Desarrollado por: Mauricio Cardoza
+ * y calendario dd/mm/aaaa en español.
  */
 // Efecto único de abrir/cerrar para todos los modales (fondo que se desvanece y recuadro con el efecto del menú Opciones). Se detecta por la clase hidden. Al abrir, la clase modal-fx-in se queda hasta cerrar, para que la animación propia del recuadro no vuelva a arrancar. Al cerrar no se toca hidden: modal-fx-out mantiene visible el modal 150 ms, así reabrirlo durante la salida funciona. En celular los modales data-sheet (pantalla completa) no se animan.
 (function () {

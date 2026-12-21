@@ -14,7 +14,7 @@
 - Probado por HTTP con los cuatro roles (todas las páginas y permisos), validación de existencia insuficiente, costo promedio y exportaciones; revisión visual con Chrome headless.
 
 - Pie de página, login y correos: «Desarrollado por salvadorcom3» (`DEVELOPER_NAME`).
-- Repositorio público en GitHub.
+- Repositorio público en GitHub; se quitaron del código los comentarios de autor del kit (el crédito al kit, licencia MIT, queda en AGENTS.md).
 
 ### Pendiente
 - Verificar los códigos y nombres de los específicos del rubro 541 con la Unidad Financiera Institucional (están como referencia).

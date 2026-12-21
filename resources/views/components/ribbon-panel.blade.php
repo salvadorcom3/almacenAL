@@ -1,7 +1,6 @@
 {{--
     Componente: Ribbon Panel Institucional con Remolino Atmosférico (#0F172A + acento #1E3A5F)
     Kit Institucional: web-institucional-UI-KIT
-    Diseñado por: Mauricio Cardoza
 --}}
 @props([
     'title' => 'Panel Institucional',

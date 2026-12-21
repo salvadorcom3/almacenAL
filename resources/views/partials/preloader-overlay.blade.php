@@ -1,4 +1,4 @@
-{{-- Preloader central y ventana de confirmación con cuenta regresiva (VisitasAL). Desarrollado por: Mauricio Cardoza --}}
+{{-- Preloader central y ventana de confirmación con cuenta regresiva (VisitasAL). --}}
 <!-- Overlay Preloader Central (Estilo Institucional VisitasAL) -->
 <div id="appPreloaderOverlay" 
      style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 999998; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.25s ease;"

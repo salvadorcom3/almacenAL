@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Recorre la bitácora en orden y comprueba la cadena de sellos: detecta registros editados, borrados en medio o insertados a mano.
- * Desarrollado por: Mauricio Cardoza
  */
 class VerificarBitacora extends Command
 {

@@ -6,8 +6,8 @@ Contexto único para agentes y desarrolladores (`CLAUDE.md` solo lo importa). El
 **Antes de cerrar la sesión del día, actualizar `ESTADO.md`** con lo terminado y lo pendiente. Al iniciar, léelo primero.
 
 ## 1. Qué es
-Sistema de almacén con inventario perpetuo valuado a **costo promedio ponderado**, construido sobre
-`web-institucional-UI-KIT` 2.2.0 (copia del kit completo, sin los micro-sistemas que no aplican).
+Sistema de almacén con inventario perpetuo valuado a **costo promedio ponderado**, desarrollado por salvadorcom3 sobre
+`web-institucional-UI-KIT` 2.2.0 de Mauricio Cardoza (licencia MIT; copia del kit sin los micro-sistemas que no aplican).
 
 Flujo principal: **requisición** de la unidad → **aprobación** de la jefatura de esa unidad (puede reducir
 cantidades o rechazar con motivo) → **despacho** del guardalmacén contra existencia → comprobante con

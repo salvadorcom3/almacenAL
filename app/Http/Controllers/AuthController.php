@@ -13,7 +13,6 @@ use Carbon\Carbon;
 
 /**
  * Controlador de Autenticación, Seguridad y Sesión Institucional
- * Desarrollado por: Mauricio Cardoza
  * Integrado en web-institucional-UI-KIT
  */
 class AuthController extends Controller

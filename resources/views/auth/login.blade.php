@@ -1,6 +1,5 @@
 {{--
     Login Institucional (Split-Card) — Estándar unificado de BibliotecaAL y ParqueoAL
-    Desarrollado por: Mauricio Cardoza
 --}}
 @php
     $instName = config('institutional.name', 'Asamblea Legislativa de El Salvador');
