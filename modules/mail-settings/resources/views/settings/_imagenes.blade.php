@@ -41,7 +41,7 @@
             {{-- Dimensiones requeridas --}}
             <dl class="mt-4 grid grid-cols-2 gap-3 text-xs">
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="font-bold uppercase tracking-wider text-[10px] text-slate-500">Tamaño recomendado</dt><dd class="font-bold text-slate-900 mt-0.5">{{ $s['recomendado'] }}</dd></div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="font-bold uppercase tracking-wider text-[10px] text-slate-500">Mínimo aceptado</dt><dd class="font-bold text-slate-900 mt-0.5">{{ $s['minimo'][0] }} × {{ $s['minimo'][1] }} px</dd></div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="font-bold uppercase tracking-wider text-[10px] text-slate-500">Mínimo aceptado</dt><dd class="font-bold text-slate-900 mt-0.5">{{ $s['minimo'][0] }} × {{ $s['minimo'][1] }} px <span class="font-normal text-slate-500">(SVG: proporción {{ $s['proporcion'][0] }}–{{ $s['proporcion'][1] }} : 1)</span></dd></div>
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="font-bold uppercase tracking-wider text-[10px] text-slate-500">Formato</dt><dd class="font-bold text-slate-900 mt-0.5">{{ $s['formatos'] }}</dd></div>
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="font-bold uppercase tracking-wider text-[10px] text-slate-500">Peso máximo</dt><dd class="font-bold text-slate-900 mt-0.5">{{ round($s['max_kb'] / 1024, 1) }} MB</dd></div>
             </dl>
@@ -77,6 +77,13 @@ document.querySelectorAll('[data-archivo]').forEach(input => {
         const aviso = document.querySelector(`[data-medidas="${slot}"]`);
         if (!file) return;
         const url = URL.createObjectURL(file);
+        if (/\.svg$/i.test(file.name)) {
+            aviso.textContent = 'SVG vectorial: se adapta a cualquier tamaño; se limpiará de scripts al subirlo.';
+            aviso.className = 'text-[11px] font-semibold text-emerald-700';
+            const prev = document.querySelector(`img[data-preview="${slot}"]`);
+            if (prev) { prev.src = url; prev.classList.remove('hidden'); }
+            return;
+        }
         const img = new Image();
         img.onload = () => {
             const [w, h] = minimos[slot];
