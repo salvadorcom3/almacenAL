@@ -60,6 +60,12 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
+        // Imágenes institucionales cargadas desde el Panel de control (la BD caída no debe romper el arranque)
+        try {
+            \App\Services\ImagenInstitucional::aplicarConfig();
+        } catch (\Throwable $e) {
+        }
+
         // Clases compartidas de las vistas de almacenAL (mismas del kit)
         \Illuminate\Support\Facades\View::share([
             'inp' => 'w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-[#0F172A]/20 focus:border-[#0F172A] focus:bg-white outline-none transition',

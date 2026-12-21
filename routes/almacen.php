@@ -4,6 +4,7 @@ use App\Http\Controllers\Almacen\AjusteController;
 use App\Http\Controllers\Almacen\ArticuloController;
 use App\Http\Controllers\Almacen\BuscadorController;
 use App\Http\Controllers\Almacen\CatalogoController;
+use App\Http\Controllers\Almacen\ImagenInstitucionalController;
 use App\Http\Controllers\Almacen\IngresoController;
 use App\Http\Controllers\Almacen\PanelController;
 use App\Http\Controllers\Almacen\ReporteController;
@@ -16,6 +17,12 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth')->group(function () {
     Route::get('/panel', [PanelController::class, 'index'])->name('dashboard');
     Route::get('/buscar', [BuscadorController::class, 'live'])->middleware('throttle:60,1')->name('search.live');
+
+    // Panel de control: imágenes institucionales (solo administración)
+    Route::middleware('role:admin')->group(function () {
+        Route::post('/settings/imagenes/{slot}', [ImagenInstitucionalController::class, 'update'])->whereIn('slot', ['logo', 'hero'])->middleware('throttle:20,1')->name('settings.imagenes.update');
+        Route::delete('/settings/imagenes/{slot}', [ImagenInstitucionalController::class, 'destroy'])->whereIn('slot', ['logo', 'hero'])->name('settings.imagenes.destroy');
+    });
 
     // Requisiciones: cualquier usuario con unidad asignada
     Route::get('/requisiciones', [RequisicionController::class, 'index'])->name('requisiciones.index');

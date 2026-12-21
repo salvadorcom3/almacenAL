@@ -26,3 +26,6 @@ Thumbs.db
 /database/*.sqlite
 /database/*.sqlite-*
 /public/build/hot
+
+# Imágenes cargadas desde el Panel de control (datos de cada instalación)
+/public/images/personalizadas/

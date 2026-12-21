@@ -25,7 +25,7 @@ class SettingController extends Controller
     {
         $this->ensureAdmin();
 
-        $tab = in_array($request->query('tab'), ['mail', 'diagnostics']) ? $request->query('tab') : 'diagnostics';
+        $tab = in_array($request->query('tab'), ['mail', 'diagnostics', 'imagenes']) ? $request->query('tab') : 'diagnostics';
         $setting = SystemSetting::current();
         $stats = [
             'users' => User::count(),
@@ -36,7 +36,9 @@ class SettingController extends Controller
             'environment' => app()->environment(),
         ];
 
-        return view('settings.index', compact('setting', 'tab', 'stats'));
+        $imagenes = class_exists(\App\Services\ImagenInstitucional::class) ? \App\Services\ImagenInstitucional::actuales() : [];
+
+        return view('settings.index', compact('setting', 'tab', 'stats', 'imagenes'));
     }
 
     public function updateMail(Request $request)

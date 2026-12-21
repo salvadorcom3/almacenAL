@@ -14,6 +14,7 @@
 - Probado por HTTP con los cuatro roles (todas las páginas y permisos), validación de existencia insuficiente, costo promedio y exportaciones; revisión visual con Chrome headless.
 
 - Pie de página, login y correos: «Desarrollado por salvadorcom3» (`DEVELOPER_NAME`).
+- Panel de control → «Imagen institucional»: cambiar el ícono de la sidebar (600×200, PNG/WebP) y el hero del login (1600×1600, JPG/WebP/PNG) con vista previa y validación de medidas; SVG bloqueado.
 - Repositorio público en GitHub; se quitaron del código los comentarios de autor del kit (el crédito al kit, licencia MIT, queda en AGENTS.md).
 
 ### Pendiente
