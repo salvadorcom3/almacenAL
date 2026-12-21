@@ -1,5 +1,5 @@
 {
-    "generado": "2026-12-21T14:55:31+00:00",
+    "generado": "2026-12-21T14:59:24+00:00",
     "archivos": {
         ".htaccess": "7151373f31336e8b13843e6ea818228d95ad5d2133589a3570d4a4a48fd0b36b",
         "app/Console/Commands/ResetInstitutionalRootCommand.php": "c6ee7cb8c73c713dc22507db95fa676ccbd56de36ef503142518460153d2065d",
@@ -17,7 +17,7 @@
         "app/Http/Controllers/AuthController.php": "27632cec23c1aa9565b385f357981ef7b893fc3acf07ed872f69192d232bf0dc",
         "app/Http/Controllers/Controller.php": "304caeeba78fca5b5658fe8389b75952d27e96af537fb763edd1abc9adcf6493",
         "app/Http/Controllers/DatabaseRescueController.php": "e49c7bc5a3cf5ea3d6cf284394b9aa2cd82e38670acaddd8bc125c7b001b3a30",
-        "app/Http/Controllers/UserController.php": "40564fc4cbcea5fb609a0477f9ccca8a7185eb7cc4a4e657635b026923aad950",
+        "app/Http/Controllers/UserController.php": "657fcfb03ac26f793e2b536d12b906811b3867d497862eb1cdb287d09ec7d652",
         "app/Http/Middleware/EnsureUserHasRole.php": "7c7f8c6afe186e074db6684faa5656fa967ab1864180499d779a0b1c87ecebba",
         "app/Http/Middleware/EnsureUserNotSuspended.php": "0a04b2c0e5b3a45a00f3fa5e791354c52a18743f99b9265ca23da5e71c94e2a1",
         "app/Http/Middleware/SecurityHeaders.php": "63dfffb4dfda9a7eaf5412f199c68cf399a18b3e16ba1f0edf9693cda56b5ca2",
@@ -83,7 +83,7 @@
         "modules/integrity/resources/views/integrity/index.blade.php": "bcda00ef6f06e47231c305c926c7d08c025f1636b589f645857e8d8d727dc314",
         "modules/integrity/routes/integrity.php": "9a56b8ae6d6be46336c87788b9e575266e09552d75ef7489050f0c156f7319fb",
         "modules/ldap-auth/app/Console/Commands/LdapCheckCommand.php": "e2b29f533fe62ea9efb8ce09f6777515b6fef985b7ff4b0c6bb82965ad128155",
-        "modules/ldap-auth/app/Http/Controllers/LdapUserController.php": "8b6e1b79a1327c2b649a0fa3e678667b96c33e62e1d8421fe2524f007d24b527",
+        "modules/ldap-auth/app/Http/Controllers/LdapUserController.php": "a8aad6adaf85a96b2e2f615701aca7941371c0cf896791f6eed78a46c174dd05",
         "modules/ldap-auth/app/Services/LdapAuthService.php": "91629d05c54e4c5d86a0b08302cda16d8cb887862b49f184b1cfe5873d3fb02a",
         "modules/ldap-auth/config/ldap.php": "04c1faa49ce079b39476c739ea3853580c226b5b158e080c970911a78f173c00",
         "modules/ldap-auth/module.json": "8e32063beca6009a01b6aed1cb7a3dcf56bc33db3ad2647cef00cd5e7f95234e",

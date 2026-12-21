@@ -54,7 +54,7 @@ class UserController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'username' => ['nullable', 'string', 'max:100', 'unique:users'],
+            'username' => [$request->input('auth_source') === 'ldap' ? 'required' : 'nullable', 'string', 'max:100', 'unique:users'],
             'document_id' => ['nullable', 'string', 'max:50'],
             'file_number' => ['nullable', 'string', 'max:50'],
             'unidad_id' => ['nullable', 'exists:unidades,id'],
@@ -91,8 +91,12 @@ class UserController extends Controller
                     "Bienvenido(a), {$user->name}",
                     [
                         "Se ha habilitado tu cuenta en el sistema institucional con el rol: " . strtoupper($user->role) . ".",
-                        "Tu nombre de usuario o correo para ingresar es: {$user->email}.",
-                        "Por motivos de seguridad, te recomendamos cambiar tu contraseña una vez que inicies sesión."
+                        ...($user->auth_source === 'ldap' ? [
+                            "Ingresa con tu usuario de red ({$user->username}) y la misma contraseña de tu equipo y correo institucional.",
+                        ] : [
+                            "Tu nombre de usuario o correo para ingresar es: {$user->email}.",
+                            "Por motivos de seguridad, te recomendamos cambiar tu contraseña una vez que inicies sesión.",
+                        ]),
                     ],
                     'Acceder al Sistema',
                     url('/login')
